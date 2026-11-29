@@ -1,0 +1,138 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<Layout
+  title="Privacy Policy — ABCT (A Better Crypto Tracker)"
+  description="Privacy Policy for ABCT (A Better Crypto Tracker) across iOS, iPadOS, watchOS, Android, and self-hosted Pro."
+>
+  <Header />
+  <main class="privacy-page bg-gradient">
+    <div class="container privacy-container">
+      <div class="privacy-header">
+        <img src="/images/abct-logo-master-256.webp" alt="ABCT Emblem" width="88" height="88" class="privacy-emblem" />
+        <span class="privacy-badge">Privacy by Design</span>
+        <h1>Privacy Policy</h1>
+        <p class="privacy-updated">Last updated: November 29, 2026</p>
+      </div>
+
+      <div class="card privacy-card">
+        <h2>1. Overview &amp; Read-Only Nature</h2>
+        <p>
+          <strong>ABCT (A Better Crypto Tracker)</strong> is an open-source, strictly <strong>read-only</strong> cryptocurrency portfolio tracker.
+          ABCT never generates, imports, or stores private keys or recovery phrases, and cannot initiate, sign, buy, sell, swap, or transmit cryptocurrency transactions.
+        </p>
+        <p>
+          We do <strong>not</strong> operate centralized user accounts, analytics SDKs, advertising trackers, crash-reporting telemetry, or data brokers. We collect <strong>zero personal data</strong> on ABCT-operated servers.
+        </p>
+
+        <h2>2. ABCT Lite Mode (Default On-Device Mode)</h2>
+        <ul>
+          <li><strong>Local Storage Only:</strong> Public wallet addresses and manual asset entries you add in Lite Mode are stored exclusively on your device inside encrypted, OS-protected application storage (<code>completeFileProtectionUntilFirstUserAuthentication</code> on iOS) and are excluded from cloud backups.</li>
+          <li><strong>Direct Public Blockchain Queries:</strong> When you refresh your portfolio in Lite Mode, your device queries public blockchain RPCs and explorers directly over HTTPS — specifically <strong>PublicNode by Allnodes</strong> (Ethereum, Base, Arbitrum, Optimism, Polygon balances &amp; on-chain Chainlink price feeds), <strong>mempool.space</strong> / <strong>Blockstream</strong> (Bitcoin balances &amp; BTC/USD fallback), and <strong>Koios</strong> (Cardano balances). Like any standard HTTPS web request, those public network operators can see your device's IP address and the public blockchain address queried, governed by their respective privacy policies.</li>
+          <li><strong>Instant Deletion:</strong> Tapping <em>Delete</em> under Settings &rarr; Mode immediately wipes all Lite Mode wallets, cached balances, and manual entries from your device.</li>
+        </ul>
+
+        <h2>3. ABCT Pro Mode (Self-Hosted Server)</h2>
+        <ul>
+          <li><strong>Your Own Server:</strong> If you optionally switch to Pro Mode, the app communicates exclusively with the self-hosted ABCT server URL that <em>you</em> configure (on your local network, VPN, or private tunnel). No traffic passes through us.</li>
+          <li><strong>Keychain Protection:</strong> Authentication tokens and optional tunnel service headers are stored exclusively in the iOS Keychain / Android encrypted storage — never in plaintext preferences, logs, widgets, or backups.</li>
+          <li><strong>Widgets &amp; Apple Watch:</strong> Home Screen widgets, Lock Screen widgets, and the Apple Watch companion app have <strong>zero network access</strong> and hold no tokens or wallet addresses; they render a small local summary file written on-device, with one-tap privacy masking.</li>
+        </ul>
+
+        <h2>4. Biometrics &amp; Local Network Permissions</h2>
+        <ul>
+          <li><strong>Face ID / Touch ID / Passcode:</strong> Used solely on-device via Apple's <code>LocalAuthentication</code> framework when you enable App Lock. Biometric data never leaves your device's Secure Enclave.</li>
+          <li><strong>Local Network (Optional):</strong> Requested by iOS only if you connect Pro Mode to a server hosted on your own LAN (e.g., <code>192.168.x.x</code> or <code>.local</code>).</li>
+        </ul>
+
+        <h2>5. External Market Links</h2>
+        <p>
+          In Pro asset charts, tapping the optional <em>Stats</em> button opens CoinGecko, CoinMarketCap, Yahoo Finance, or CNBC in an in-app browser sending only the public ticker or coin slug. No portfolio quantities or wallet addresses are ever shared.
+        </p>
+
+        <h2>6. Contact &amp; Open Source</h2>
+        <p>
+          Questions about privacy can be submitted via our open-source repository at
+          <a href="https://github.com/Tarrant64/abct/issues" target="_blank" rel="noopener noreferrer">github.com/Tarrant64/abct/issues</a>.
+        </p>
+      </div>
+    </div>
+  </main>
+  <Footer />
+</Layout>
+
+<style>
+  .privacy-page {
+    padding: 130px 0 80px;
+    min-height: 80vh;
+  }
+  .privacy-container {
+    max-width: 820px;
+  }
+  .privacy-header {
+    text-align: center;
+    margin-bottom: 36px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+  .privacy-emblem {
+    filter: drop-shadow(0 6px 20px rgba(56, 189, 248, 0.25));
+  }
+  .privacy-badge {
+    display: inline-block;
+    padding: 5px 14px;
+    border-radius: 100px;
+    background: linear-gradient(135deg, rgba(168, 85, 247, 0.16), rgba(34, 211, 238, 0.16));
+    border: 1px solid rgba(129, 140, 248, 0.35);
+    color: #bae6fd;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .privacy-header h1 {
+    font-size: 2.5rem;
+    font-weight: 800;
+  }
+  .privacy-updated {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+  }
+  .privacy-card {
+    padding: 40px;
+  }
+  .privacy-card h2 {
+    font-size: 1.25rem;
+    margin: 28px 0 12px;
+    color: #e2e8f0;
+  }
+  .privacy-card h2:first-child {
+    margin-top: 0;
+  }
+  .privacy-card p, .privacy-card li {
+    color: var(--text-secondary);
+    font-size: 0.96rem;
+    line-height: 1.7;
+    margin-bottom: 12px;
+  }
+  .privacy-card ul {
+    padding-left: 20px;
+    margin-bottom: 16px;
+  }
+  .privacy-card code {
+    font-family: var(--font-mono);
+    font-size: 0.85em;
+    background: rgba(255, 255, 255, 0.06);
+    padding: 2px 6px;
+    border-radius: 4px;
+  }
+  @media (max-width: 600px) {
+    .privacy-card { padding: 24px; }
+    .privacy-header h1 { font-size: 2rem; }
+  }
+</style>

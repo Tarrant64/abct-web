@@ -3,13 +3,20 @@
 
 <section class="hero bg-gradient">
   <div class="container hero-container">
-    <div class="hero-badge">Open Source & Self-Hosted</div>
+    <div class="hero-emblem-wrap">
+      <div class="hero-emblem-glow" aria-hidden="true"></div>
+      <picture>
+        <source srcset="/images/abct-logo-master-256.webp 256w, /images/abct-logo-master.webp 512w" sizes="(max-width: 768px) 136px, 172px" type="image/webp" />
+        <img src="/images/abct-logo-master.png" alt="ABCT — A Better Crypto Tracker emblem" width="172" height="172" class="hero-emblem" fetchpriority="high" decoding="async" />
+      </picture>
+    </div>
+    <div class="hero-badge">Open Source &middot; Self-Hosted &middot; Read-Only</div>
     <h1 class="hero-title">
       A Better<br />
       <span class="hero-title-accent">Crypto Tracker</span>
     </h1>
     <p class="hero-subtitle">
-      Multi-chain portfolio tracker across dashboard, iOS, and watchOS. Cardano-first. Self-hosted. Privacy-focused.
+      Multi-chain portfolio tracker across web dashboard, iOS, iPadOS, watchOS, and Android. Start instantly on-device in Lite Mode, or connect your own self-hosted Pro server.
     </p>
     <div class="hero-actions">
       <a
@@ -38,7 +45,7 @@
 
     <a class="hero-v2" href="/#v2">
       <span class="hero-v2-tag">Coming soon</span>
-      ABCT V2 for iPhone, iPad &amp; Apple Watch
+      ABCT V2 for iOS, Watch &amp; Android &mdash; with Server-Free Lite Mode
       <span aria-hidden="true">&rarr;</span>
     </a>
 
@@ -50,7 +57,7 @@
 
 <style>
   .hero {
-    padding: 160px 0 40px;
+    padding: 128px 0 44px;
     text-align: center;
     position: relative;
   }
@@ -61,16 +68,42 @@
     align-items: center;
   }
 
+  .hero-emblem-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 18px;
+  }
+
+  .hero-emblem-glow {
+    position: absolute;
+    width: 220px;
+    height: 220px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(168, 85, 247, 0.26) 0%, rgba(34, 211, 238, 0.2) 48%, transparent 72%);
+    filter: blur(22px);
+    pointer-events: none;
+  }
+
+  .hero-emblem {
+    position: relative;
+    width: 172px;
+    height: 172px;
+    object-fit: contain;
+    filter: drop-shadow(0 8px 28px rgba(56, 189, 248, 0.25));
+  }
+
   .hero-badge {
     display: inline-block;
     padding: 8px 18px;
-    background: rgba(0, 210, 106, 0.1);
-    border: 1px solid rgba(0, 210, 106, 0.25);
+    background: linear-gradient(135deg, rgba(168, 85, 247, 0.14), rgba(34, 211, 238, 0.14));
+    border: 1px solid rgba(129, 140, 248, 0.35);
     border-radius: 100px;
     font-size: 0.85rem;
-    font-weight: 500;
-    color: var(--accent);
-    margin-bottom: 32px;
+    font-weight: 600;
+    color: #bae6fd;
+    margin-bottom: 24px;
   }
 
   .hero-title {
@@ -82,7 +115,7 @@
   }
 
   .hero-title-accent {
-    background: linear-gradient(135deg, var(--accent) 0%, #00f5a0 50%, #00d9f5 100%);
+    background: linear-gradient(135deg, #d8b4fe 0%, #818cf8 48%, #22d3ee 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
@@ -152,7 +185,7 @@
   }
 
   /* Gradient color shift across words */
-  .word-flow span:nth-child(31n+1)  { color: #00d26a; }
+  .word-flow span:nth-child(31n+1)  { color: #22d3ee; }
   .word-flow span:nth-child(31n+2)  { color: #00d47e; }
   .word-flow span:nth-child(31n+3)  { color: #00d692; }
   .word-flow span:nth-child(31n+4)  { color: #00d8a5; }
@@ -186,7 +219,12 @@
 
   @media (max-width: 768px) {
     .hero {
-      padding: 120px 0 60px;
+      padding: 104px 0 52px;
+    }
+
+    .hero-emblem {
+      width: 136px;
+      height: 136px;
     }
 
     .hero-title {

@@ -10,20 +10,23 @@
 }
 
 :root {
-  /* ABCT Color Palette */
-  --bg-primary: #1a1a2e;
-  --bg-secondary: #16213e;
-  --bg-tertiary: #0f3460;
-  --accent: #00d26a;
-  --accent-hover: #00b85c;
-  --accent-glow: rgba(0, 210, 106, 0.2);
-  --text-primary: #eaeaea;
-  --text-secondary: #b0b0c0;
-  --text-muted: #7a7a8e;
-  --border: rgba(255, 255, 255, 0.08);
-  --border-accent: rgba(0, 210, 106, 0.3);
-  --card-bg: rgba(22, 33, 62, 0.6);
-  --card-hover: rgba(22, 33, 62, 0.9);
+  /* ABCT Brand Color Palette (Midnight Cosmos + Violet-Indigo-Cyan Ring) */
+  --bg-primary: #0b0e1a;
+  --bg-secondary: #11162b;
+  --bg-tertiary: #192244;
+  --accent: #38bdf8;
+  --accent-hover: #22d3ee;
+  --accent-violet: #a855f7;
+  --accent-indigo: #6366f1;
+  --accent-emerald: #34d399;
+  --accent-glow: rgba(56, 189, 248, 0.24);
+  --text-primary: #f1f5f9;
+  --text-secondary: #b4bcd0;
+  --text-muted: #7d869c;
+  --border: rgba(148, 163, 184, 0.12);
+  --border-accent: rgba(96, 165, 250, 0.38);
+  --card-bg: rgba(17, 22, 43, 0.68);
+  --card-hover: rgba(23, 30, 58, 0.92);
 
   /* Typography */
   --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -113,15 +116,16 @@ img {
 }
 
 .btn-primary {
-  background: var(--accent);
-  color: #0a0a1a;
+  background: linear-gradient(135deg, #a855f7 0%, #6366f1 48%, #22d3ee 100%);
+  color: #ffffff;
+  box-shadow: 0 4px 20px rgba(99, 102, 241, 0.28);
 }
 
 .btn-primary:hover {
-  background: var(--accent-hover);
-  color: #0a0a1a;
+  background: linear-gradient(135deg, #b975f9 0%, #7577f5 48%, #38e0f5 100%);
+  color: #ffffff;
   transform: translateY(-2px);
-  box-shadow: 0 8px 25px var(--accent-glow);
+  box-shadow: 0 10px 28px rgba(56, 189, 248, 0.35), 0 0 24px rgba(168, 85, 247, 0.25);
 }
 
 .btn-secondary {
@@ -155,7 +159,9 @@ img {
 
 /* Background gradient overlay */
 .bg-gradient {
-  background: radial-gradient(ellipse at 50% 0%, rgba(15, 52, 96, 0.4) 0%, transparent 60%);
+  background:
+    radial-gradient(ellipse at 36% 8%, rgba(168, 85, 247, 0.18) 0%, transparent 52%),
+    radial-gradient(ellipse at 64% 8%, rgba(34, 211, 238, 0.16) 0%, transparent 52%);
 }
 
 /* Responsive */
