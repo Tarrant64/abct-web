@@ -10,6 +10,7 @@ const {
 } = Astro.props;
 
 const siteUrl = 'https://abettercryptotracker.com';
+const canonicalUrl = `${siteUrl}${Astro.url.pathname}`;
 const ogImage = `${siteUrl}/images/portfolio-overview.png`;
 ---
 
@@ -23,7 +24,7 @@ const ogImage = `${siteUrl}/images/portfolio-overview.png`;
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
-    <meta property="og:url" content={siteUrl} />
+    <meta property="og:url" content={canonicalUrl} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={ogImage} />
@@ -46,7 +47,7 @@ const ogImage = `${siteUrl}/images/portfolio-overview.png`;
       rel="stylesheet"
     />
 
-    <link rel="canonical" href={`https://abettercryptotracker.com${Astro.url.pathname}`} />
+    <link rel="canonical" href={canonicalUrl} />
 
     <title>{title}</title>
   </head>
