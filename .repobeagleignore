@@ -1,0 +1,3 @@
+# Setup guide HTML <pre> snippets shown to users on /setup (static page, never executed by repo)
+Download-and-execute*  # src/pages/setup.astro documents Tailscale install snippet in <pre>
+Code reads .env config next to a network call  # src/pages/setup.astro documents cp .env.example .env next to git clone URL
