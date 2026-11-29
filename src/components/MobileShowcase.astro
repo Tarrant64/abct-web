@@ -31,6 +31,21 @@ const features = [
   { t: 'Home & Lock Screen widgets', d: 'Small, medium and large widgets plus Lock Screen widgets, in your chosen theme.' },
   { t: 'Apple Watch app', d: 'Glanceable value, 24h change, a sparkline and movers, with complications for your watch face.' },
   { t: 'Stats link-out', d: 'One tap from an asset to a market data site (CoinGecko or CoinMarketCap). Only the coin id or ticker is sent.' },
+  { t: 'Lite Mode (no server needed)', d: 'Start on-device with public blockchain RPCs and on-chain price feeds (BTC, ADA, ETH, POL), then switch to a self-hosted Pro server anytime.' },
+  { t: 'Native Android (Jetpack Compose)', d: 'Built natively in Kotlin and Jetpack Compose with matching Aurora, Cypherpunk and Light themes, adaptive tablet rail and Lite/Pro parity.' },
+];
+
+const liteStrip = [
+  { n: 'iphone-litemode-portfolio', t: 'Lite Portfolio', alt: 'ABCT V2 Lite Mode on iPhone: server-free Portfolio tracking cold wallets on-device with net worth chart and top holdings (Demo data).' },
+  { n: 'iphone-litemode-assets', t: 'Lite Assets', alt: 'ABCT V2 Lite Mode on iPhone: on-device Assets list with allocation shares and 24 hour changes (Demo data).' },
+  { n: 'iphone-litemode-settings', t: 'Pro / Lite Switch', alt: 'ABCT V2 Settings on iPhone showing the instant Pro and Lite mode switch and theme picker (Demo data).' },
+];
+
+const androidStrip = [
+  { n: 'android-aurora-portfolio', t: 'Portfolio (Aurora)', alt: 'ABCT V2 on Android in Jetpack Compose: Portfolio screen in the Aurora theme with net worth chart, tracked wallets and top holdings (Demo data).' },
+  { n: 'android-aurora-assets', t: 'Assets', alt: 'ABCT V2 on Android: searchable Assets list with portfolio shares and 24 hour changes (Demo data).' },
+  { n: 'android-aurora-settings', t: 'Mode & Themes', alt: 'ABCT V2 on Android: Settings screen with Lite and Pro mode switcher, privacy controls and theme selector (Demo data).' },
+  { n: 'android-cypherpunk-portfolio', t: 'Cypherpunk Theme', alt: 'ABCT V2 on Android in the Cypherpunk theme with indigo glass cards and violet neon chart line (Demo data).' },
 ];
 
 const watchGlances = [
@@ -47,13 +62,13 @@ const watchGlances = [
     <div class="v2-intro">
       <span class="v2-badge">Coming soon</span>
       <h2 class="section-title v2-title" id="v2-title">
-        ABCT V2 for <span class="accent">iPhone, iPad &amp; Apple Watch</span>
+        ABCT V2 for <span class="accent">iPhone, iPad, Watch &amp; Android</span>
       </h2>
       <p class="section-subtitle">
-        A new native app, built for your self-hosted ABCT. Upcoming, with layouts for iPhone, iPad, a foldable iPhone Duo and Apple Watch. Not yet available to download.
+        Native SwiftUI and Jetpack Compose apps built for self-hosted ABCT Pro — plus an on-device Lite Mode that works immediately without a server. Not yet available in app stores.
       </p>
       <ul class="v2-pills" aria-label="Supported devices">
-        <li>iPhone</li><li>iPad</li><li>Foldable (Duo)</li><li>Apple Watch</li>
+        <li>iPhone</li><li>iPad</li><li>Foldable (Duo)</li><li>Apple Watch</li><li>Android</li><li>Lite Mode (No Server)</li>
       </ul>
     </div>
 
@@ -151,6 +166,34 @@ const watchGlances = [
         </figure>
       </div>
       <p class="fine">Duo screenshots come from the iPhone Duo simulator and an earlier build, so summary cards differ slightly from the latest iPhone screens.</p>
+    </div>
+
+    <!-- Lite Mode -->
+    <div class="block" id="v2-lite">
+      <h3 class="block-title">Lite Mode: no server required</h3>
+      <p class="block-sub">Paste a Bitcoin, Cardano, Ethereum or Polygon address (or add manual holdings) to track directly on-device via keyless public RPCs and on-chain Chainlink price feeds. Upgrade to a self-hosted Pro server whenever you want full history, DeFi, NFTs and exchanges.</p>
+      <ul class="strip strip-center" role="list">
+        {liteStrip.map((s) => (
+          <li class="shot">
+            <div class="frame frame-phone"><Pic name={s.n} sizes="(max-width: 768px) 62vw, 260px" alt={s.alt} /></div>
+            <p class="cap">{s.t}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <!-- Android V2 -->
+    <div class="block" id="v2-android">
+      <h3 class="block-title">Native Android</h3>
+      <p class="block-sub">Built from the ground up in Kotlin and Jetpack Compose with adaptive phone and tablet navigation, identical Aurora, Cypherpunk and Light palettes, and both Lite and Pro modes.</p>
+      <ul class="strip strip-center" role="list">
+        {androidStrip.map((s) => (
+          <li class="shot">
+            <div class="frame frame-phone"><Pic name={s.n} sizes="(max-width: 768px) 62vw, 250px" alt={s.alt} /></div>
+            <p class="cap">{s.t}</p>
+          </li>
+        ))}
+      </ul>
     </div>
 
     <!-- Themes -->

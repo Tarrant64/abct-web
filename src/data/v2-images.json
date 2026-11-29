@@ -1,4 +1,20 @@
 {
+ "android-aurora-assets": {
+  "w": 720,
+  "h": 1600
+ },
+ "android-aurora-portfolio": {
+  "w": 720,
+  "h": 1600
+ },
+ "android-aurora-settings": {
+  "w": 720,
+  "h": 1600
+ },
+ "android-cypherpunk-portfolio": {
+  "w": 720,
+  "h": 1600
+ },
  "duo-closed-dashboard": {
   "w": 1280,
   "h": 1862
@@ -95,11 +111,11 @@
   "w": 720,
   "h": 1565
  },
- "iphone-aurora-portfolio-1w": {
+ "iphone-aurora-portfolio": {
   "w": 720,
   "h": 1565
  },
- "iphone-aurora-portfolio": {
+ "iphone-aurora-portfolio-1w": {
   "w": 720,
   "h": 1565
  },
@@ -155,15 +171,27 @@
   "w": 720,
   "h": 1253
  },
+ "iphone-litemode-assets": {
+  "w": 720,
+  "h": 1565
+ },
+ "iphone-litemode-portfolio": {
+  "w": 720,
+  "h": 1565
+ },
+ "iphone-litemode-settings": {
+  "w": 720,
+  "h": 1565
+ },
  "watch-aurora-glance": {
   "w": 400,
   "h": 477
  },
- "watch-comps-privacy": {
+ "watch-comps": {
   "w": 400,
   "h": 477
  },
- "watch-comps": {
+ "watch-comps-privacy": {
   "w": 400,
   "h": 477
  },
