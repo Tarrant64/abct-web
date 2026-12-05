@@ -18,9 +18,9 @@ import Footer from '../components/Footer.astro';
           Make your selections below and every command block updates to match.
         </p>
         <div class="lite-note">
-          <strong>Using Lite right now?</strong> Lite works entirely on your device — nothing here is
-          required for it. When you're ready for wallets + exchanges + DeFi tracking, work top to bottom,
-          then finish in the app: <em>Settings → Mode → Pro → "My server is ready"</em>.
+          <strong>Don't want to manage a home server?</strong> Neither <strong>ABCT Lite</strong> (free on-device)
+          nor <strong>ABCT Pro Cloud Edge</strong> require Docker or any server setup — both work right inside the mobile app.
+          Use the steps below only if you want to self-host your own private Docker dashboard and backend.
         </div>
       </div>
     </section>
@@ -228,15 +228,14 @@ tailscale ip -4    # prints the 100.x.y.z address for the app profile</pre></div
     cardano: {
       env: [
         '',
-        '# REQUIRED for Cardano — blockfrost.io (free tier: 50,000 requests/day)',
-        'BLOCKFROST_API_KEY=mainnetPASTE_YOURS_HERE',
+        '# REQUIRED for full Cardano DeFi, tx history & CIP-68 NFTs — insight.iagon.com (free trial credits; ~€8.49/mo Starter)',
+        'IAGON_API_KEY=PASTE_YOURS_HERE',
         '',
-        '# RECOMMENDED — staking positions + rewards — cexplorer.io',
-        'CEXPLORER_API_KEY=PASTE_YOURS_HERE',
+        '# Note: Basic Cardano balances & stake-key reconciliation also use Koios (free, keyless)',
       ],
       rows: [
-        ['Blockfrost', 'Cardano balances, assets, metadata', 'https://blockfrost.io', 'Free: 50k req/day'],
-        ['CExplorer', 'Stake pools, rewards history', 'https://cexplorer.io', 'Free tier available'],
+        ['Iagon Insight', 'Cardano wallets, DeFi datums, CIP-25/68 NFTs, DEX reserves & tx history', 'https://insight.iagon.com', 'Free credits · ~€8.49/mo'],
+        ['Koios', 'Stake-key wallet reconciliation & on-chain NFT floor datums', 'https://koios.rest', 'Free (no key needed)'],
       ],
     },
     evm: {

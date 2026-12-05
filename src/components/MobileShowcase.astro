@@ -7,7 +7,7 @@ const iphoneStrip = [
   { n: 'iphone-aurora-asset', t: 'Asset detail', alt: 'ABCT V2 on iPhone: ADA asset detail with live price, price chart and holding value (Demo data).' },
   { n: 'iphone-aurora-performance', t: 'Performance', alt: 'ABCT V2 on iPhone: Performance screen with total profit and loss, realized and unrealized gains, and a net worth chart (Demo data).' },
   { n: 'iphone-aurora-defi', t: 'DeFi & Staking', alt: 'ABCT V2 on iPhone: DeFi and Staking screen grouping positions into stake delegation, liquid staking, lending, liquidity pools and farming (Demo data).' },
-  { n: 'iphone-aurora-nfts', t: 'NFTs', alt: 'ABCT V2 on iPhone: NFT wall with a uniform grid of tiles and collection filters (Demo data).' },
+  { n: 'iphone-aurora-nfts', t: 'NFTs', alt: 'ABCT V2 on iPhone: NFT wall showing Yacht Ape, Pixel Punk, Book.io 20,000 Leagues and Brave New World, Clay Nation, and ADA Handle tiles with live floor badges, search bar, and collection browser pill (Demo data).' },
   { n: 'iphone-aurora-transactions', t: 'Transactions', alt: 'ABCT V2 on iPhone: Transactions list with sent and received filters and a 7 day to 1 year window selector (Demo data).' },
   { n: 'iphone-aurora-settings', t: 'Settings and Theme', alt: 'ABCT V2 on iPhone: Settings screen with a Theme picker offering Aurora, Cypherpunk and Light (Demo data).' },
 ];
@@ -19,19 +19,19 @@ const themes = [
 ];
 
 const features = [
-  { t: 'Portfolio at a glance', d: 'Hero net worth, a labelled chart you can scrub, and a plain-language line such as "Up $2,310 today, led by ADA".' },
+  { t: 'Portfolio at a glance', d: 'Hero net worth, scrubbable 10-minute intraday 1D through ALL-time curves, and a plain-language summary line such as "Up $2,310 today, led by ADA".' },
   { t: 'Summary cards', d: 'Change, Staking, Exchanges and Movers (top gainer and biggest loser). The period follows the chart range you pick.' },
-  { t: 'Assets with "Where it lives"', d: 'Holdings with 7-day sparklines. Open an asset to see its price chart and which wallets and exchanges hold it.' },
-  { t: 'DeFi & Staking', d: 'Positions grouped by type, with logos, pending rewards and APY where your server provides them.' },
-  { t: 'NFT wall', d: 'A uniform tile grid with collection filters and floor price.' },
-  { t: 'Exchanges', d: 'Connected exchange balances alongside your on-chain wallets.' },
-  { t: 'Performance', d: 'All-time P&L, realized and unrealized, net worth chart with high, low and max drawdown, top gainers and losers, and a cost-basis drill-down.' },
+  { t: 'Assets with "Where it lives"', d: 'Crypto and stock/ETF holdings with 7-day sparklines. Open an asset to see its price chart and which wallets and exchanges hold it.' },
+  { t: 'DeFi & Staking', d: 'Positions grouped by type across Cardano (Liqwid, Strike, Indigo, Surf, Iagon), Babylon BTC, Flow, Ethereum, and Solana, with logos and APY.' },
+  { t: 'NFT wall & live floors', d: 'Uniform artwork grid with fast IPFS caching, live marketplace floor valuations, Priced filter, and a searchable collection browser.' },
+  { t: 'Exchanges', d: '15 direct on-device encrypted exchanges in Cloud Edge (Coinbase CDP, Kraken, Binance, Robinhood, Gemini & more) or 40+ via Self-Hosted.' },
+  { t: 'Performance & Benchmarks', d: 'Realized and unrealized P&L, net worth curve with Indexed (100) BTC & ETH overlays, High/Low, Max Drawdown, and cost-basis drill-down.' },
   { t: 'Transactions', d: 'Sent and received history across chains with a 7D / 30D / 90D / 1Y window.' },
   { t: 'Cardano-first coverage', d: 'Native Cardano tokens appear per wallet, with token logos.' },
   { t: 'Home & Lock Screen widgets', d: 'Small, medium and large widgets plus Lock Screen widgets, in your chosen theme.' },
   { t: 'Apple Watch app', d: 'Glanceable value, 24h change, a sparkline and movers, with complications for your watch face.' },
   { t: 'Stats link-out', d: 'One tap from an asset to a market data site (CoinGecko or CoinMarketCap). Only the coin id or ticker is sent.' },
-  { t: 'Lite Mode (no server needed)', d: 'Start on-device with public blockchain RPCs and on-chain price feeds (BTC, ADA, ETH, POL), then switch to a self-hosted Pro server anytime.' },
+  { t: 'Lite Mode (free, no server)', d: 'Start free on-device with public blockchain RPCs, Chainlink price feeds, and stocks/ETFs — then upgrade to Pro Cloud Edge or a Self-Hosted server anytime.' },
   { t: 'Native Android (Jetpack Compose)', d: 'Built natively in Kotlin and Jetpack Compose with matching Aurora, Cypherpunk and Light themes, adaptive tablet rail and Lite/Pro parity.' },
 ];
 
@@ -65,7 +65,7 @@ const watchGlances = [
         ABCT V2 for <span class="accent">iPhone, iPad, Watch &amp; Android</span>
       </h2>
       <p class="section-subtitle">
-        Native SwiftUI and Jetpack Compose apps built for self-hosted ABCT Pro — plus an on-device Lite Mode that works immediately without a server. Not yet available in app stores.
+        Native SwiftUI and Jetpack Compose apps featuring Free Lite Mode on-device, zero-setup Pro Cloud Edge, and Self-Hosted server support.
       </p>
       <ul class="v2-pills" aria-label="Supported devices">
         <li>iPhone</li><li>iPad</li><li>Foldable (Duo)</li><li>Apple Watch</li><li>Android</li><li>Lite Mode (No Server)</li>
@@ -145,7 +145,7 @@ const watchGlances = [
           <figcaption class="cap">iPad mini: Assets</figcaption>
         </figure>
         <figure class="shot">
-          <div class="frame frame-ipad"><Pic name="ipadmini-aurora-nfts" sizes="(max-width: 900px) 92vw, 380px" alt="iPad mini: NFT wall with collection summary tiles and a three-column grid (Demo data)." /></div>
+          <div class="frame frame-ipad"><Pic name="ipadmini-aurora-nfts" sizes="(max-width: 900px) 92vw, 380px" alt="iPad mini: NFT wall with Pixel Punks, Yacht Apes, Clay Nation, ADA Handles, and Book.io Classics summary cards and three-column artwork grid (Demo data)." /></div>
           <figcaption class="cap">iPad mini: NFTs</figcaption>
         </figure>
       </div>
@@ -171,7 +171,7 @@ const watchGlances = [
     <!-- Lite Mode -->
     <div class="block" id="v2-lite">
       <h3 class="block-title">Lite Mode: no server required</h3>
-      <p class="block-sub">Paste a Bitcoin, Cardano, Ethereum or Polygon address (or add manual holdings) to track directly on-device via keyless public RPCs and on-chain Chainlink price feeds. Upgrade to a self-hosted Pro server whenever you want full history, DeFi, NFTs and exchanges.</p>
+      <p class="block-sub">Paste a Bitcoin, Cardano, Ethereum, Solana, or EVM L2 address (or add stock/ETF holdings) to track directly on-device via keyless public RPCs and Chainlink price feeds. Upgrade to Pro Cloud Edge (zero server setup) or connect a Self-Hosted server whenever you want DeFi, NFT floors, exchanges, and deep analytics.</p>
       <ul class="strip strip-center" role="list">
         {liteStrip.map((s) => (
           <li class="shot">

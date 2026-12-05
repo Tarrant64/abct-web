@@ -1,0 +1,640 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Pic from '../components/Pic.astro';
+---
+
+<Layout
+  title="App Store Listing Mockup — ABCT: Crypto Portfolio Tracker"
+  description="Internal preview mockup of the iOS App Store product page for ABCT: Crypto Portfolio Tracker."
+>
+  <main class="store-shell">
+    <div class="preview-ribbon">
+      <span>INTERNAL READINESS PREVIEW &middot; NOT PUBLICLY LINKED</span>
+      <a href="/">&larr; Back to Dev Landing Page</a>
+    </div>
+
+    <div class="appstore-card">
+      <!-- TOP APP HEADER -->
+      <section class="as-header">
+        <div class="as-icon-wrap">
+          <img src="/images/abct-logo-master.png" alt="ABCT App Store Icon" width="128" height="128" class="as-icon" />
+        </div>
+        <div class="as-title-col">
+          <div class="as-title-row">
+            <h1 class="as-name">ABCT: Crypto Portfolio Tracker</h1>
+            <span class="as-age-pill">4+</span>
+          </div>
+          <p class="as-subtitle">Read-Only DeFi, NFT &amp; Stock Monitor</p>
+          <p class="as-seller">Chris Catalano</p>
+
+          <div class="as-cta-row">
+            <button class="as-get-btn" type="button">GET</button>
+            <span class="as-iap-label">In-App Purchases</span>
+            <div class="as-share-circle" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/>
+                <polyline points="16 6 12 2 8 6"/>
+                <line x1="12" y1="2" x2="12" y2="15"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- METRICS STRIP -->
+      <section class="as-metrics" aria-label="App Store metadata strip">
+        <div class="metric-box">
+          <span class="m-top">RATINGS</span>
+          <span class="m-val">5.0</span>
+          <span class="m-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+        </div>
+        <div class="metric-sep"></div>
+        <div class="metric-box">
+          <span class="m-top">AGE</span>
+          <span class="m-val">4+</span>
+          <span class="m-sub">Years Old</span>
+        </div>
+        <div class="metric-sep"></div>
+        <div class="metric-box">
+          <span class="m-top">CATEGORY</span>
+          <span class="m-val">#12</span>
+          <span class="m-sub">Finance</span>
+        </div>
+        <div class="metric-sep"></div>
+        <div class="metric-box">
+          <span class="m-top">DEVELOPER</span>
+          <span class="m-val-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          </span>
+          <span class="m-sub">Team Cata</span>
+        </div>
+        <div class="metric-sep"></div>
+        <div class="metric-box">
+          <span class="m-top">PLATFORMS</span>
+          <span class="m-val">iOS + Watch</span>
+          <span class="m-sub">iPhone &middot; iPad &middot; Duo</span>
+        </div>
+      </section>
+
+      <!-- SCREENSHOTS GALLERY -->
+      <section class="as-screenshots">
+        <div class="as-sec-head">
+          <h2>iPhone, iPad &amp; Apple Watch Screenshots</h2>
+          <span class="as-device-pills">iPhone &middot; iPad &middot; Apple Watch</span>
+        </div>
+
+        <div class="shot-rail">
+          <div class="as-shot-card">
+            <div class="shot-caption-pill">Start Free in Lite Mode &middot; No Account</div>
+            <div class="shot-bezel"><Pic name="iphone-litemode-portfolio" sizes="240px" eager alt="Lite Mode Portfolio" /></div>
+          </div>
+
+          <div class="as-shot-card">
+            <div class="shot-caption-pill">Scrubbable Intraday &amp; Multi-Range Curves</div>
+            <div class="shot-bezel"><Pic name="iphone-aurora-portfolio" sizes="240px" eager alt="Pro Portfolio" /></div>
+          </div>
+
+          <div class="as-shot-card">
+            <div class="shot-caption-pill">NFT Wall with Live Floor Valuations</div>
+            <div class="shot-bezel"><Pic name="iphone-aurora-nfts" sizes="240px" eager alt="NFT Gallery" /></div>
+          </div>
+
+          <div class="as-shot-card">
+            <div class="shot-caption-pill">Auto-Detected DeFi &amp; Native Staking</div>
+            <div class="shot-bezel"><Pic name="iphone-aurora-defi" sizes="240px" eager alt="DeFi and Staking" /></div>
+          </div>
+
+          <div class="as-shot-card">
+            <div class="shot-caption-pill">1-Tap Privacy Blur &amp; Face ID Lock</div>
+            <div class="shot-bezel"><Pic name="iphone-aurora-privacy" sizes="240px" eager alt="Privacy Mode" /></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- DESCRIPTION + IN-APP PURCHASES SPLIT -->
+      <section class="as-details-grid">
+        <div class="as-desc-col">
+          <h2>Description</h2>
+          <p class="promo-callout">
+            Track Bitcoin, Cardano, Ethereum, Solana, L2s &amp; stocks privately on your phone — zero seed phrases, zero private keys, and zero user accounts.
+          </p>
+          <p>
+            <strong>A Better Crypto Tracker (ABCT)</strong> is a strictly read-only portfolio monitor built on one rule: <strong>we store nothing</strong>. Unlike typical cloud trackers that warehouse your wallet addresses, exchange API keys, and alert targets in a central database, ABCT keeps your portfolio strictly on your device.
+          </p>
+          <h3>FREE FOREVER IN LITE MODE</h3>
+          <ul>
+            <li>Paste any public Bitcoin, Cardano, Ethereum, Solana, or EVM L2 address to track balances immediately on-device.</li>
+            <li>Track stocks and ETFs alongside your crypto in one unified net worth.</li>
+            <li>Aurora, Cypherpunk, and Light themes, 1-tap privacy masking, and optional Face ID App Lock included free.</li>
+          </ul>
+          <h3>OPTIONAL ABCT PRO UPGRADE (ZERO SERVER NEEDED)</h3>
+          <ul>
+            <li><strong>15 On-Device Encrypted Exchanges:</strong> Connect Coinbase, Kraken, Binance, Robinhood, Gemini &amp; more — read-only keys stay locked in your iPhone Keychain and connect directly to the exchange.</li>
+            <li><strong>80+ DeFi &amp; Staking Protocols:</strong> Automatic detection across Cardano (Liqwid, Strike, Indigo, Surf, Iagon), Babylon BTC, Flow, Ethereum &amp; Solana.</li>
+            <li><strong>NFT Gallery &amp; Live Floor Prices:</strong> Searchable collection browser with live marketplace floor valuations.</li>
+            <li><strong>Intraday Curves, FIFO P&amp;L &amp; Tax CSV:</strong> 10-minute 1D curves through ALL-time history, on-device FIFO cost basis, named sub-portfolios, CSV import/tax export &amp; Apple Watch complications.</li>
+            <li><strong>Zero-Storage Smart Push Alerts:</strong> Price targets, 24h portfolio swings, net worth milestones &amp; market flash alerts evaluated 100% on your iPhone — never uploaded to a server.</li>
+            <li><strong>Self-Hosted Server Compatible:</strong> Already running the open-source ABCT Docker server? Connect via LAN, VPN, or Cloudflare Tunnel.</li>
+          </ul>
+          <p class="readonly-legal">
+            <strong>Read-Only Disclosure:</strong> ABCT never asks for recovery phrases or private keys and cannot buy, sell, swap, or transfer cryptocurrency or fiat.
+          </p>
+        </div>
+
+        <aside class="as-sidebar">
+          <!-- IN-APP PURCHASES BOX -->
+          <div class="as-info-card">
+            <h3>In-App Purchases</h3>
+            <div class="iap-row">
+              <div>
+                <strong>ABCT Pro &middot; Monthly</strong>
+                <span>7-day free trial &middot; Cloud Edge, DeFi &amp; NFTs</span>
+              </div>
+              <span class="iap-price">$1.99</span>
+            </div>
+            <div class="iap-row iap-best">
+              <div>
+                <strong>ABCT Pro &middot; Annual</strong>
+                <span>7-day free trial &middot; ~$1.25/mo (Save 37%)</span>
+              </div>
+              <span class="iap-price">$14.99</span>
+            </div>
+            <div class="iap-row">
+              <div>
+                <strong>ABCT Pro &middot; Lifetime</strong>
+                <span>One-time unlock &middot; No subscription</span>
+              </div>
+              <span class="iap-price">$29.99</span>
+            </div>
+          </div>
+
+          <!-- APP PRIVACY NUTRITION LABEL -->
+          <div class="as-info-card privacy-nutrition">
+            <div class="pn-icon" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                <path d="M9 12l2 2 4-4"/>
+              </svg>
+            </div>
+            <h3>App Privacy</h3>
+            <div class="pn-badge">Data Not Collected</div>
+            <p>
+              The developer, <strong>Chris Catalano</strong>, indicated that this app does not collect any data from this app.
+            </p>
+          </div>
+
+          <!-- INFORMATION TABLE -->
+          <div class="as-info-card info-kv">
+            <h3>Information</h3>
+            <dl>
+              <div><dt>Provider</dt><dd>Chris Catalano</dd></div>
+              <div><dt>Category</dt><dd>Finance</dd></div>
+              <div><dt>Compatibility</dt><dd>iPhone, iPad, Apple Watch</dd></div>
+              <div><dt>Age Rating</dt><dd>4+</dd></div>
+              <div><dt>Privacy Policy</dt><dd>abettercryptotracker.com/privacy</dd></div>
+            </dl>
+          </div>
+        </aside>
+      </section>
+    </div>
+  </main>
+</Layout>
+
+<style>
+  .store-shell {
+    min-height: 100vh;
+    background: #070912;
+    padding: 20px 20px 72px;
+  }
+
+  .preview-ribbon {
+    max-width: 1140px;
+    margin: 0 auto 18px;
+    padding: 10px 18px;
+    border-radius: 12px;
+    background: rgba(245, 158, 11, 0.12);
+    border: 1px solid rgba(245, 158, 11, 0.35);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: #fde68a;
+  }
+
+  .appstore-card {
+    max-width: 1140px;
+    margin: 0 auto;
+    background: #11131c;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 28px;
+    padding: 36px 40px 44px;
+    box-shadow: 0 32px 80px rgba(0, 0, 0, 0.65);
+  }
+
+  /* HEADER */
+  .as-header {
+    display: flex;
+    gap: 28px;
+    align-items: center;
+    padding-bottom: 28px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+  }
+
+  .as-icon-wrap {
+    width: 128px;
+    height: 128px;
+    border-radius: 28px;
+    background: radial-gradient(circle at 50% 35%, #1c2548 0%, #090c18 100%);
+    padding: 10px;
+    border: 1px solid rgba(96, 165, 250, 0.35);
+    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.55), 0 0 24px rgba(56, 189, 248, 0.18);
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .as-icon {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .as-title-col {
+    flex: 1;
+  }
+
+  .as-title-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .as-name {
+    font-size: 1.85rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: #ffffff;
+    line-height: 1.15;
+  }
+
+  .as-age-pill {
+    padding: 2px 7px;
+    border-radius: 5px;
+    border: 1px solid rgba(255, 255, 255, 0.32);
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: #cbd5e1;
+  }
+
+  .as-subtitle {
+    font-size: 1.08rem;
+    color: #94a3b8;
+    margin-top: 3px;
+  }
+
+  .as-seller {
+    font-size: 0.9rem;
+    color: #38bdf8;
+    font-weight: 600;
+    margin-top: 2px;
+  }
+
+  .as-cta-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 16px;
+  }
+
+  .as-get-btn {
+    background: #0a84ff;
+    color: #ffffff;
+    border: none;
+    border-radius: 100px;
+    padding: 8px 28px;
+    font-size: 0.95rem;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    cursor: default;
+  }
+
+  .as-iap-label {
+    font-size: 0.75rem;
+    color: #94a3b8;
+  }
+
+  .as-share-circle {
+    margin-left: auto;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.07);
+    color: #0a84ff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* METRICS */
+  .as-metrics {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 8px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+  }
+
+  .metric-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    flex: 1;
+    text-align: center;
+  }
+
+  .metric-sep {
+    width: 1px;
+    height: 34px;
+    background: rgba(255, 255, 255, 0.1);
+  }
+
+  .m-top {
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: #64748b;
+  }
+
+  .m-val {
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: #cbd5e1;
+  }
+
+  .m-val-icon {
+    color: #cbd5e1;
+    padding: 2px 0;
+  }
+
+  .m-stars {
+    font-size: 0.78rem;
+    color: #cbd5e1;
+    letter-spacing: 1px;
+  }
+
+  .m-sub {
+    font-size: 0.74rem;
+    color: #64748b;
+  }
+
+  /* SCREENSHOTS */
+  .as-screenshots {
+    padding: 28px 0 32px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+  }
+
+  .as-sec-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 18px;
+  }
+
+  .as-sec-head h2 {
+    font-size: 1.3rem;
+    font-weight: 800;
+    color: #ffffff;
+  }
+
+  .as-device-pills {
+    font-size: 0.82rem;
+    color: #94a3b8;
+    font-weight: 500;
+  }
+
+  .shot-rail {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 14px;
+  }
+
+  .as-shot-card {
+    background: linear-gradient(180deg, #192038 0%, #0d1120 100%);
+    border: 1px solid rgba(148, 163, 184, 0.18);
+    border-radius: 20px;
+    padding: 12px 10px 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .shot-caption-pill {
+    font-size: 0.74rem;
+    font-weight: 700;
+    color: #e2e8f0;
+    text-align: center;
+    line-height: 1.28;
+    min-height: 30px;
+    display: flex;
+    align-items: center;
+  }
+
+  .shot-bezel {
+    border-radius: 18px;
+    overflow: hidden;
+    border: 2px solid rgba(255, 255, 255, 0.14);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.5);
+  }
+
+  .shot-bezel :global(img) {
+    border-radius: 16px;
+  }
+
+  /* DETAILS + SIDEBAR */
+  .as-details-grid {
+    display: grid;
+    grid-template-columns: 1.45fr 1fr;
+    gap: 32px;
+    padding-top: 28px;
+  }
+
+  .as-desc-col h2 {
+    font-size: 1.3rem;
+    font-weight: 800;
+    margin-bottom: 12px;
+  }
+
+  .promo-callout {
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: rgba(56, 189, 248, 0.08);
+    border-left: 3px solid #38bdf8;
+    color: #e0f2fe;
+    font-size: 0.9rem;
+    margin-bottom: 14px;
+  }
+
+  .as-desc-col p {
+    font-size: 0.92rem;
+    color: #cbd5e1;
+    line-height: 1.6;
+    margin-bottom: 12px;
+  }
+
+  .as-desc-col h3 {
+    font-size: 0.8rem;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    color: #93c5fd;
+    margin: 16px 0 8px;
+  }
+
+  .as-desc-col ul {
+    padding-left: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 0.88rem;
+    color: #cbd5e1;
+    line-height: 1.5;
+  }
+
+  .readonly-legal {
+    margin-top: 16px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    font-size: 0.82rem !important;
+    color: #94a3b8 !important;
+  }
+
+  .as-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .as-info-card {
+    background: rgba(255, 255, 255, 0.035);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 18px;
+    padding: 18px 20px;
+  }
+
+  .as-info-card h3 {
+    font-size: 1rem;
+    font-weight: 800;
+    margin-bottom: 12px;
+    color: #ffffff;
+  }
+
+  .iap-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: 11px;
+    background: rgba(255, 255, 255, 0.03);
+    margin-bottom: 8px;
+  }
+
+  .iap-row:last-child {
+    margin-bottom: 0;
+  }
+
+  .iap-best {
+    border: 1px solid rgba(56, 189, 248, 0.4);
+    background: rgba(56, 189, 248, 0.08);
+  }
+
+  .iap-row strong {
+    display: block;
+    font-size: 0.88rem;
+    color: #f8fafc;
+  }
+
+  .iap-row span {
+    font-size: 0.76rem;
+    color: #94a3b8;
+  }
+
+  .iap-price {
+    font-size: 0.92rem !important;
+    font-weight: 800;
+    color: #38bdf8 !important;
+    white-space: nowrap;
+  }
+
+  .privacy-nutrition {
+    text-align: center;
+  }
+
+  .pn-icon {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 6px;
+  }
+
+  .pn-badge {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 100px;
+    background: rgba(52, 211, 153, 0.15);
+    border: 1px solid rgba(52, 211, 153, 0.35);
+    color: #6ee7b7;
+    font-size: 0.78rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+
+  .privacy-nutrition p {
+    font-size: 0.82rem;
+    color: #94a3b8;
+    line-height: 1.5;
+  }
+
+  .info-kv dl {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .info-kv dl div {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 0.83rem;
+    padding-bottom: 7px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  }
+
+  .info-kv dl div:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  .info-kv dt {
+    color: #64748b;
+  }
+
+  .info-kv dd {
+    color: #e2e8f0;
+    font-weight: 500;
+    text-align: right;
+  }
+
+  @media (max-width: 960px) {
+    .shot-rail {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .as-details-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

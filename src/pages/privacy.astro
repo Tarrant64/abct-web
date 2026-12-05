@@ -15,7 +15,7 @@ import Footer from '../components/Footer.astro';
         <img src="/images/abct-logo-master-256.webp" alt="ABCT Emblem" width="88" height="88" class="privacy-emblem" />
         <span class="privacy-badge">Privacy by Design</span>
         <h1>Privacy Policy</h1>
-        <p class="privacy-updated">Last updated: November 29, 2026</p>
+        <p class="privacy-updated">Last updated: December 4, 2026</p>
       </div>
 
       <div class="card privacy-card">
@@ -35,11 +35,13 @@ import Footer from '../components/Footer.astro';
           <li><strong>Instant Deletion:</strong> Tapping <em>Delete</em> under Settings &rarr; Mode immediately wipes all Lite Mode wallets, cached balances, and manual entries from your device.</li>
         </ul>
 
-        <h2>3. ABCT Pro Mode (Self-Hosted Server)</h2>
+        <h2>3. ABCT Pro Mode (Cloud Edge &amp; Self-Hosted)</h2>
         <ul>
-          <li><strong>Your Own Server:</strong> If you optionally switch to Pro Mode, the app communicates exclusively with the self-hosted ABCT server URL that <em>you</em> configure (on your local network, VPN, or private tunnel). No traffic passes through us.</li>
-          <li><strong>Keychain Protection:</strong> Authentication tokens and optional tunnel service headers are stored exclusively in the iOS Keychain / Android encrypted storage — never in plaintext preferences, logs, widgets, or backups.</li>
-          <li><strong>Widgets &amp; Apple Watch:</strong> Home Screen widgets, Lock Screen widgets, and the Apple Watch companion app have <strong>zero network access</strong> and hold no tokens or wallet addresses; they render a small local summary file written on-device, with one-tap privacy masking.</li>
+          <li><strong>ABCT Cloud Edge (Stateless &amp; Cryptographically Attested):</strong> Unlike traditional portfolio trackers that store user accounts and wallet lists in a central database, ABCT Cloud Edge (<code>api.abettercryptotracker.com</code>) has <strong>zero user database and stores no portfolio records</strong>. Requests are authenticated using anonymous device-bound cryptographic proof-of-possession (DPoP) and cached ephemerally by public chain/asset identifier only.</li>
+          <li><strong>Zero-Storage Smart Push, P&amp;L &amp; Sub-Portfolios:</strong> All Pro alert rules (price targets, 24h portfolio swings, net worth milestones, market flash radar, and morning summaries), FIFO cost-basis lots, CSV imports, and sub-portfolios live <strong>100% on your device</strong>. Background checks read a shared public market quote pulse without uploading your holdings or alert thresholds to any server.</li>
+          <li><strong>On-Device Exchange Keys:</strong> In Cloud Edge mode, read-only exchange API keys are stored <strong>exclusively inside your phone's hardware vault</strong> (iOS Keychain with <code>ThisDeviceOnly</code> protection / Android Keystore), excluded from cloud backups. Exchange balance requests are signed on your phone and sent <strong>directly from your phone to the exchange's official API</strong> — your API keys never touch ABCT.</li>
+          <li><strong>Self-Hosted Server Option:</strong> If you connect Pro Mode to your own self-hosted ABCT Docker server (on your LAN, VPN, or private tunnel), your app communicates directly with your own server URL. Authentication tokens and tunnel headers stay exclusively in your device's Keychain / Keystore.</li>
+          <li><strong>Widgets &amp; Apple Watch:</strong> Home Screen widgets, Lock Screen widgets, and the Apple Watch companion app have <strong>zero network access</strong> and hold no API keys or wallet addresses; they render a small local summary file written on-device, with one-tap privacy masking.</li>
         </ul>
 
         <h2>4. Biometrics &amp; Local Network Permissions</h2>

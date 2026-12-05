@@ -50,6 +50,7 @@ const majorL1s = [
 const smartContract = [
   { name: 'Sui', token: 'SUI', logo: '/images/chains/sui.png', url: 'https://sui.io' },
   { name: 'Aptos', token: 'APT', logo: '/images/chains/aptos.png', url: 'https://aptosfoundation.org' },
+  { name: 'Flow', token: 'FLOW', logo: '/images/chains/flow.svg', url: 'https://flow.com' },
   { name: 'IOTA', token: 'IOTA', logo: '/images/chains/iota.png', url: 'https://iota.org' },
   { name: 'Tezos', token: 'XTZ', logo: '/images/chains/tezos.png', url: 'https://tezos.com' },
   { name: 'Stacks', token: 'STX', logo: '/images/chains/stacks.png', url: 'https://stacks.co' },
@@ -162,8 +163,8 @@ const chainCategories = [
 
 <section class="supported-hero bg-gradient">
   <div class="container">
-    <h1 class="supported-title">Supported Crypto</h1>
-    <p class="supported-subtitle">Everything ABCT tracks — blockchains, DeFi protocols, and exchanges.</p>
+    <h1 class="supported-title">Supported Assets &amp; Integrations</h1>
+    <p class="supported-subtitle">Everything ABCT tracks — blockchains, DeFi &amp; staking protocols, exchanges, and equities/ETFs.</p>
     <div class="stats-bar">
       <div class="stat-card">
         <span class="stat-number">50+</span>
@@ -171,11 +172,15 @@ const chainCategories = [
       </div>
       <div class="stat-card">
         <span class="stat-number">80+</span>
-        <span class="stat-label">DeFi Protocols</span>
+        <span class="stat-label">DeFi &amp; Staking</span>
       </div>
       <div class="stat-card">
-        <span class="stat-number">10+</span>
+        <span class="stat-number">40+</span>
         <span class="stat-label">Exchanges</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-number">Stocks</span>
+        <span class="stat-label">&amp; ETFs</span>
       </div>
     </div>
   </div>
@@ -274,7 +279,7 @@ const chainCategories = [
 <section class="section supported-exchanges" id="exchanges">
   <div class="container">
     <h2 class="section-title">Exchanges</h2>
-    <p class="section-subtitle">Connect via read-only API keys. Your credentials never leave your machine.</p>
+    <p class="section-subtitle">Connect via read-only API keys — 15 directly from your phone's hardware vault in Cloud Edge, and 40+ on Self-Hosted. Your credentials never touch an ABCT server.</p>
 
     <div class="exchange-grid">
       {exchanges.map((exchange) => (
@@ -410,7 +415,7 @@ const chainCategories = [
 
   .category-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(245px, 1fr));
     gap: 12px;
   }
 
@@ -468,6 +473,7 @@ const chainCategories = [
     border-radius: 6px;
     white-space: nowrap;
     margin-left: auto;
+    flex-shrink: 0;
   }
 
   .category-note {

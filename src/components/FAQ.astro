@@ -3,57 +3,52 @@ const faqs = [
   {
     question: 'What is ABCT?',
     answer:
-      'ABCT (A Better Crypto Tracker) is a self-hosted, multi-chain cryptocurrency portfolio tracker with native iOS and watchOS companion apps. It runs in a Docker container on your own hardware, giving you a unified view of your assets across 50+ blockchains, 80+ DeFi protocols, and 10+ exchanges.',
+      'ABCT (A Better Crypto Tracker) is a strictly read-only multi-chain crypto, DeFi, NFT, exchange, and stock/ETF portfolio tracker across iPhone, iPad, Foldable Duo, Apple Watch, and Web (with Android coming soon). Start free on your phone in <strong>Lite Mode</strong>, unlock zero-server <strong>Pro Cloud Edge</strong>, or run the open-source Docker dashboard on your own hardware.',
   },
   {
-    question: 'What blockchains are supported?',
+    question: 'How is ABCT different from cloud-hosted portfolio trackers?',
     answer:
-      'ABCT supports 50+ blockchains across multiple ecosystems: major L1s like Cardano, Bitcoin, Ethereum, Solana, TON, Polkadot, and Stellar; Cosmos IBC chains including Osmosis, Celestia, Injective, dYdX, Sei, and Akash; EVM chains including Polygon, Base, Arbitrum, Optimism, Avalanche, BNB Chain, zkSync Era, Linea, Scroll, Fantom, Cronos, Gnosis, and Moonbeam; plus Sui, Aptos, NEAR, MultiversX, and many more. Cardano has the deepest integration with stake pool, governance, and DeFi tracking. ABCT also tracks 80+ DeFi protocols across Cardano, Ethereum, and Solana. <a href="/supported/">See the full list &rarr;</a>',
+      '<strong>We store nothing.</strong> ABCT has zero user accounts, zero login walls, zero cloud portfolio databases, zero ad trackers, and zero analytics SDKs. Unlike centralized trackers that collect your email, link your wallets to a profile, and store your net worth on their servers, your holdings and API keys stay strictly on your own device.',
   },
   {
-    question: 'Is it free and open source?',
+    question: 'Is ABCT free, and what does ABCT Pro cost?',
     answer:
-      'Yes! ABCT is fully open source under the MIT license. You can view, modify, and self-host the code at no cost. Check the GitHub repository for the full source.',
+      '<strong>ABCT Lite is 100% free forever</strong> — add unlimited public wallet addresses, track balances directly on-chain (Bitcoin, Cardano, Ethereum, Solana, Polygon, Base, Arbitrum, Optimism) using public RPCs and Chainlink price feeds with zero ABCT servers involved. Optional <strong>ABCT Pro (Cloud Edge)</strong> is <strong>$1.99/mo</strong>, <strong>$14.99/yr (with a 7-day free trial)</strong>, or <strong>$29.99 Lifetime</strong> — unlocking instant Cardano &amp; Bitcoin DeFi staking detection, 15 on-device exchange integrations, NFT floor valuations, FIFO cost-basis P&amp;L &amp; Tax CSV export, Named Sub-Portfolios, and Pro Smart Push Alerts.',
   },
   {
-    question: 'How do I install it?',
+    question: 'Where are my wallet addresses and API keys stored?',
     answer:
-      'ABCT runs as a single Docker container. Pull the image, set your environment variables (wallet addresses and optional API keys), and start the container. You\'ll be up and running in under a minute. See the Quick Start guide on GitHub.',
+      'ABCT never asks for seed phrases, private keys, or withdrawal permissions. Public wallet addresses and manual holdings are stored encrypted on your device (protected by OS file protection and optional Face ID / Touch ID App Lock). Read-only exchange keys and optional personal stock API keys live exclusively inside your hardware vault (<strong>iOS Keychain / Android Keystore</strong>), excluded from cloud backups, and requests go straight from your phone to the provider — never through ABCT.',
   },
   {
-    question: 'Is my data safe and private?',
+    question: 'How does Stock & ETF tracking work?',
     answer:
-      'Absolutely. ABCT runs entirely on your own hardware. There is no cloud component, no telemetry, and no data ever leaves your machine. Your wallet addresses and portfolio data stay local in a SQLite database.',
+      'ABCT lets you track US stocks and ETFs right alongside your crypto with instant search across <strong>10,348+ US securities</strong> powered by U.S. SEC EDGAR public-domain filings, share counts, and cost-basis P&amp;L. For automatic live share quotes and historical stock charts, you can optionally connect your own <strong>free personal API key</strong> (Finnhub, Twelve Data, Tiingo, or Alpha Vantage) stored strictly in your device Keychain — your phone queries your personal account directly.',
   },
   {
-    question: 'Does it need API keys?',
+    question: 'How do Pro Smart Push Alerts work if ABCT stores nothing?',
     answer:
-      'Some chains work without any API keys (like Cardano and Bitcoin). Others work better with free API keys from providers like Etherscan, Helius, or Moralis. Exchange integrations require API keys from the respective exchanges with read-only permissions.',
+      'ABCT Pro alerts — including Portfolio 24h Swings, Net Worth Milestones, Major Market Flash alerts, and Scheduled Morning Briefs — are evaluated locally on your device against a lightweight stateless market pulse. Built-in guardrails (up to 12 custom rules and a 10 notifications/day cap) keep alerts crisp and noise-free without ever storing your portfolio or watchlists on a server.',
   },
   {
-    question: 'Can I access it remotely?',
+    question: 'What blockchains and DeFi protocols are supported?',
     answer:
-      'ABCT runs as a web application, so you can access it from any device on your local network. For remote access, you can set up a reverse proxy with Nginx or Caddy, or use a VPN to your home network. The iOS and watchOS apps also connect to your self-hosted instance for on-the-go access.',
+      'ABCT supports 50+ blockchains across major L1s (Cardano, Bitcoin, Ethereum, Solana, TON, Polkadot, Stellar), Cosmos IBC, and EVM L2s (Polygon, Base, Arbitrum, Optimism, Avalanche, BNB Chain, zkSync Era, Linea, Scroll, and more), plus 80+ DeFi protocols. Cardano has first-class integration powered by <strong>Iagon Insight</strong> and Koios — covering native staking, governance, Indigo, Liqwid, Strike Finance, Iagon, Surf Lending, and Bitcoin Karma vaults. <a href="/supported/">See the full list &rarr;</a>',
   },
   {
-    question: 'Is there a mobile app?',
+    question: 'Is the self-hosted server still free and open source?',
     answer:
-      'Yes! ABCT has a native iOS app and a watchOS companion. The iOS app gives you portfolio overview, asset details, wallet management, and an NFT gallery. The Apple Watch app provides glanceable portfolio value, top asset prices, and individual coin charts — all connected to your self-hosted ABCT instance.',
+      'Yes! The ABCT self-hosted server remains free and open source under the MIT license on GitHub and Docker Hub. Run it on your own Unraid, NAS, or home server and connect the mobile app to your private instance over LAN, Tailscale, or Cloudflare Tunnel. <a href="/setup/">Follow the 4-step Docker Setup Guide &rarr;</a>',
   },
   {
-    question: 'What is ABCT V2 for iPhone, iPad and Apple Watch?',
+    question: 'When is the Android app launching?',
     answer:
-      'ABCT V2 is an upcoming native app for iPhone, iPad, a foldable iPhone Duo layout and Apple Watch. It has Aurora, Cypherpunk and Light themes, a Portfolio with summary cards and Movers, Assets with where each asset lives, DeFi and Staking, NFTs, Exchanges, Performance, Transactions, widgets, privacy mode and a Face ID lock. It is not available to download yet. See the V2 Mobile section for screenshots, all taken from the built-in Demo profile.',
+      'ABCT is launching on the Apple App Store first (iPhone, iPad, Foldable Duo, Home/Lock Screen widgets, and Apple Watch), with the native Kotlin/Jetpack Compose Android release planned for Google Play shortly after.',
   },
   {
-    question: 'What other features does it have?',
+    question: "Don't see your chain, DeFi protocol, or feature?",
     answer:
-      'ABCT includes 80+ DeFi protocol tracking across Cardano, Ethereum, and Solana — covering lending, DEXs, liquid staking, and yield protocols. It also has 5 built-in themes, a demo mode so you can explore the interface without any setup, and multi-user support for households sharing a single instance. There\'s also a full NFT gallery, staking and governance tracking, transaction history with CSV export, and detailed portfolio analytics.',
-  },
-  {
-    question: "Don't see your chain, DeFi protocol, or governance feature?",
-    answer:
-      'ABCT is actively developed and new chains and features are added regularly. If there\'s a blockchain, DeFi integration, or governance tool you\'d like to see, <a href="https://github.com/Tarrant64/abct/issues" target="_blank" rel="noopener noreferrer">open a request on GitHub</a> — feature requests and suggestions are always welcome.',
+      'ABCT is actively developed and new chains and features are added regularly. If there\'s a blockchain, DeFi protocol, or tool you\'d like to see, <a href="https://github.com/Tarrant64/abct/issues" target="_blank" rel="noopener noreferrer">open a request on GitHub</a> — suggestions are always welcome.',
   },
 ];
 ---

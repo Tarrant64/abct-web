@@ -1,0 +1,601 @@
+---
+---
+
+<section class="section sec-diagram" id="privacy-architecture" aria-labelledby="sec-diagram-title">
+  <div class="container">
+    <header class="sec-diagram-head">
+      <h2 class="sec-diagram-title" id="sec-diagram-title">How ABCT checks your balances</h2>
+      <p class="sec-diagram-sub">Your phone looks up balances. Your crypto stays on-chain.</p>
+    </header>
+
+    <div class="visual-flow" role="img" aria-label="Diagram showing how your self-custody wallet shares only a public address with your phone, which stores read-only exchange API keys in its hardware vault, public addresses in encrypted app storage, and cached totals on offline widgets and watch, looking up balances from public blockchains and official exchange APIs directly.">
+
+      <!-- LEFT: SELF-CUSTODY WALLET -->
+      <div class="node-card node-wallet">
+        <svg class="node-icon icon-teal" width="54" height="54" viewBox="0 0 56 56" fill="none" aria-hidden="true">
+          <path d="M10 17C10 13.6863 12.6863 11 16 11H38C40.2091 11 42 12.7909 42 15V17" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
+          <rect x="8" y="17" width="38" height="28" rx="6" stroke="currentColor" stroke-width="2.6"/>
+          <path d="M35 27H46V35H35C32.7909 35 31 33.2091 31 31C31 28.7909 32.7909 27 35 27Z" stroke="currentColor" stroke-width="2.6"/>
+          <circle cx="35.5" cy="31" r="2" fill="currentColor"/>
+        </svg>
+        <h3 class="node-title">Self-custody<br />wallet</h3>
+        <p class="node-caption">Your recovery phrase and private keys stay with your wallet.</p>
+      </div>
+
+      <!-- LEFT -> PHONE ARROW -->
+      <div class="arrow-bridge bridge-left" aria-hidden="true">
+        <span class="arrow-label">Public<br />address</span>
+        <svg class="arrow-svg arrow-teal" viewBox="0 0 120 24" preserveAspectRatio="none">
+          <line x1="0" y1="12" x2="106" y2="12" stroke="currentColor" stroke-width="3" />
+          <polygon points="104,4 120,12 104,20" fill="currentColor" />
+        </svg>
+      </div>
+
+      <!-- CENTER: IPHONE SILHOUETTE -->
+      <div class="phone-wrap">
+        <div class="phone-halo" aria-hidden="true"></div>
+        <div class="phone-frame">
+          <div class="phone-screen">
+            <!-- Dynamic Island -->
+            <div class="dynamic-island" aria-hidden="true">
+              <span class="island-cam"></span>
+            </div>
+
+            <!-- Lock + Heading -->
+            <div class="phone-header">
+              <svg class="phone-lock" width="34" height="34" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+                <rect x="7" y="16" width="22" height="15" rx="3.5" stroke="#f8fafc" stroke-width="2.5"/>
+                <path d="M12 16V11.5C12 8.18629 14.6863 5.5 18 5.5C21.3137 5.5 24 8.18629 24 11.5V16" stroke="#f8fafc" stroke-width="2.5" stroke-linecap="round"/>
+                <circle cx="18" cy="23.5" r="2" fill="#f8fafc"/>
+              </svg>
+              <h3>Inside your phone</h3>
+            </div>
+
+            <!-- 3 Clean Icon Rows -->
+            <div class="phone-rows">
+              <!-- Row 1: Hardware Vault -->
+              <div class="phone-row">
+                <svg class="row-icon icon-amber" width="50" height="50" viewBox="0 0 52 52" fill="none" aria-hidden="true">
+                  <!-- Microchip body -->
+                  <rect x="12" y="12" width="28" height="28" rx="5" stroke="currentColor" stroke-width="2.5"/>
+                  <!-- Pins top/bottom/left/right -->
+                  <path d="M18 6V12M26 6V12M34 6V12M18 40V46M26 40V46M34 40V46M6 18H12M6 26H12M6 34H12M40 18H46M40 26H46M40 34H46" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+                  <!-- Inner padlock -->
+                  <rect x="20" y="25" width="12" height="9" rx="2" stroke="currentColor" stroke-width="2.2"/>
+                  <path d="M22.5 25V22.2C22.5 20.267 24.067 18.7 26 18.7C27.933 18.7 29.5 20.267 29.5 22.2V25" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+                </svg>
+                <div class="row-copy">
+                  <strong>Hardware vault</strong>
+                  <span>Read-only exchange API keys</span>
+                </div>
+              </div>
+
+              <!-- Row 2: Encrypted App Storage -->
+              <div class="phone-row">
+                <svg class="row-icon icon-cyan" width="50" height="50" viewBox="0 0 52 52" fill="none" aria-hidden="true">
+                  <path d="M26 7L10 13.5V24.5C10 35.1 16.84 44.62 26 47.5C35.16 44.62 42 35.1 42 24.5V13.5L26 7Z" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/>
+                </svg>
+                <div class="row-copy">
+                  <strong>Encrypted app storage</strong>
+                  <span>Public addresses and cached balances</span>
+                </div>
+              </div>
+
+              <!-- Row 3: Offline Widgets & Watch -->
+              <div class="phone-row">
+                <svg class="row-icon icon-violet" width="50" height="50" viewBox="0 0 52 52" fill="none" aria-hidden="true">
+                  <path d="M19 12L20.5 6.5H31.5L33 12M19 40L20.5 45.5H31.5L33 40" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  <rect x="14" y="12" width="24" height="28" rx="7" stroke="currentColor" stroke-width="2.6"/>
+                  <path d="M38 21H40.5V27H38" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M26 20V26.5L30.5 29" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <div class="row-copy">
+                  <strong>Offline widgets &amp; watch</strong>
+                  <span>Cached totals only</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Home Bar -->
+            <div class="home-indicator" aria-hidden="true"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT SIDE: TWO PAIRED ARROWS + DESTINATION CARDS -->
+      <div class="right-lanes">
+        <!-- TOP LANE: PUBLIC BLOCKCHAIN -->
+        <div class="lane-row">
+          <div class="bi-arrows arrow-cyan" aria-hidden="true">
+            <span class="bi-label-top">Address lookup</span>
+            <svg class="bi-svg" viewBox="0 0 180 42" preserveAspectRatio="none">
+              <!-- Solid outbound -->
+              <line x1="0" y1="11" x2="166" y2="11" stroke="currentColor" stroke-width="2.8" />
+              <polygon points="164,4 180,11 164,18" fill="currentColor" />
+              <!-- Dashed return -->
+              <line x1="16" y1="31" x2="180" y2="31" stroke="currentColor" stroke-width="2.6" stroke-dasharray="7 7" opacity="0.85" />
+              <polygon points="18,24 2,31 18,38" fill="currentColor" opacity="0.85" />
+            </svg>
+            <span class="bi-label-bottom">Balance</span>
+          </div>
+
+          <div class="node-card node-chain">
+            <div class="node-inline-head">
+              <svg class="node-icon icon-cyan" width="54" height="54" viewBox="0 0 56 56" fill="none" aria-hidden="true">
+                <!-- Top cube -->
+                <path d="M28 7L39 13.3V25.9L28 32.2L17 25.9V13.3L28 7Z" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round"/>
+                <path d="M17 13.3L28 19.6L39 13.3M28 19.6V32.2" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round"/>
+                <!-- Bottom-left cube -->
+                <path d="M17 26.5L27.5 32.5V44.8L17 50.8L6.5 44.8V32.5L17 26.5Z" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round"/>
+                <path d="M6.5 32.5L17 38.5L27.5 32.5M17 38.5V50.8" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round"/>
+                <!-- Bottom-right cube -->
+                <path d="M39 26.5L49.5 32.5V44.8L39 50.8L28.5 44.8V32.5L39 26.5Z" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round"/>
+                <path d="M28.5 32.5L39 38.5L49.5 32.5M39 38.5V50.8" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round"/>
+              </svg>
+              <h3 class="node-title">Public<br />blockchain</h3>
+            </div>
+            <p class="node-caption">Direct or via ABCT's stateless edge</p>
+          </div>
+        </div>
+
+        <!-- BOTTOM LANE: OFFICIAL EXCHANGE API -->
+        <div class="lane-row">
+          <div class="bi-arrows arrow-violet" aria-hidden="true">
+            <span class="bi-label-top">Signed request</span>
+            <svg class="bi-svg" viewBox="0 0 180 42" preserveAspectRatio="none">
+              <!-- Solid outbound -->
+              <line x1="0" y1="11" x2="166" y2="11" stroke="currentColor" stroke-width="2.8" />
+              <polygon points="164,4 180,11 164,18" fill="currentColor" />
+              <!-- Dashed return -->
+              <line x1="16" y1="31" x2="180" y2="31" stroke="currentColor" stroke-width="2.6" stroke-dasharray="7 7" opacity="0.85" />
+              <polygon points="18,24 2,31 18,38" fill="currentColor" opacity="0.85" />
+            </svg>
+            <span class="bi-label-bottom">Balance</span>
+          </div>
+
+          <div class="node-card node-exchange">
+            <div class="node-inline-head">
+              <svg class="node-icon icon-violet" width="54" height="54" viewBox="0 0 56 56" fill="none" aria-hidden="true">
+                <path d="M8 21L28 9L48 21H8Z" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
+                <path d="M14 21V40M23.3 21V40M32.7 21V40M42 21V40" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
+                <path d="M9 40H47M6 46H50" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
+              </svg>
+              <h3 class="node-title">Official<br />exchange API</h3>
+            </div>
+            <p class="node-caption">Connects directly to your phone</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <p class="zero-secrets-pill">
+      Never asks for seed phrases &middot; Never touches private keys &middot; No withdrawal permissions &middot; No user accounts
+    </p>
+
+    <!-- ZERO-STORAGE CONTRAST TIDBITS (NO COMPETITOR NAMES) -->
+    <div class="zero-storage-strip" aria-label="Why storing nothing matters">
+      <div class="zs-card">
+        <span class="zs-kicker">0 Accounts &amp; 0 Wallet Databases</span>
+        <p>Most portfolio trackers require an account and store every wallet address and balance in a central cloud database — creating a permanent honeypot for leaks and breaches. <strong>ABCT has no user database at all.</strong></p>
+      </div>
+      <div class="zs-card">
+        <span class="zs-kicker">0 Exchange Keys on Our Servers</span>
+        <p>Typical trackers ask you to upload exchange API keys to their cloud. ABCT locks read-only keys inside your phone's hardware vault and connects <strong>straight from your phone to the exchange</strong>.</p>
+      </div>
+      <div class="zs-card">
+        <span class="zs-kicker">0 Cloud-Tracked Alerts or P&amp;L</span>
+        <p>Even ABCT Pro's smart push alerts, portfolio swing notifications, FIFO cost-basis P&amp;L, and sub-portfolios run <strong>100% on your device</strong> — our stateless edge never learns what you hold or watch.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .sec-diagram {
+    padding: 92px 0 88px;
+    background:
+      radial-gradient(circle at 46% 54%, rgba(30, 64, 175, 0.24) 0%, rgba(11, 14, 26, 0) 54%),
+      linear-gradient(180deg, var(--bg-primary) 0%, #070b17 50%, var(--bg-primary) 100%);
+  }
+
+  .sec-diagram-head {
+    text-align: center;
+    margin-bottom: 52px;
+  }
+
+  .sec-diagram-title {
+    font-size: clamp(2rem, 4vw, 3.1rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: #ffffff;
+    line-height: 1.12;
+    margin-bottom: 12px;
+  }
+
+  .sec-diagram-sub {
+    font-size: clamp(1.05rem, 2vw, 1.38rem);
+    color: #dbeafe;
+    font-weight: 400;
+    opacity: 0.92;
+  }
+
+  /* MAIN HORIZONTAL DIAGRAM GRID */
+  .visual-flow {
+    display: grid;
+    grid-template-columns: 232px 136px 336px minmax(436px, 1fr);
+    align-items: center;
+    max-width: 1160px;
+    margin: 0 auto;
+  }
+
+  /* SHARED NODE CARDS */
+  .node-card {
+    background: rgba(6, 12, 26, 0.88);
+    border-radius: 20px;
+    padding: 26px 22px;
+    backdrop-filter: blur(10px);
+  }
+
+  .node-wallet {
+    border: 2px solid rgba(45, 212, 191, 0.72);
+    box-shadow: 0 0 28px rgba(45, 212, 191, 0.12), inset 0 0 20px rgba(45, 212, 191, 0.04);
+  }
+
+  .node-chain {
+    border: 2px solid rgba(56, 189, 248, 0.75);
+    box-shadow: 0 0 28px rgba(56, 189, 248, 0.12), inset 0 0 20px rgba(56, 189, 248, 0.04);
+    width: 268px;
+    flex-shrink: 0;
+  }
+
+  .node-exchange {
+    border: 2px solid rgba(192, 132, 252, 0.72);
+    box-shadow: 0 0 28px rgba(192, 132, 252, 0.12), inset 0 0 20px rgba(192, 132, 252, 0.04);
+    width: 268px;
+    flex-shrink: 0;
+  }
+
+  .node-icon {
+    flex-shrink: 0;
+  }
+
+  .node-wallet .node-icon {
+    margin-bottom: 16px;
+  }
+
+  .node-inline-head {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 14px;
+  }
+
+  .node-title {
+    font-size: 1.45rem;
+    font-weight: 700;
+    line-height: 1.18;
+    color: #ffffff;
+    letter-spacing: -0.01em;
+  }
+
+  .node-caption {
+    font-size: 1rem;
+    line-height: 1.45;
+    color: #cbd5e1;
+  }
+
+  /* COLORS */
+  .icon-teal,
+  .arrow-teal {
+    color: #2dd4bf;
+  }
+
+  .icon-amber {
+    color: #f59e0b;
+  }
+
+  .icon-cyan,
+  .arrow-cyan {
+    color: #38bdf8;
+  }
+
+  .icon-violet,
+  .arrow-violet {
+    color: #b794f4;
+  }
+
+  /* LEFT BRIDGE ARROW */
+  .arrow-bridge {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 0 2px;
+  }
+
+  .arrow-label {
+    font-size: 0.98rem;
+    line-height: 1.25;
+    color: #e2e8f0;
+    text-align: center;
+    margin-bottom: 8px;
+    font-weight: 500;
+  }
+
+  .arrow-svg {
+    width: 100%;
+    height: 22px;
+    display: block;
+  }
+
+  /* CENTER PHONE */
+  .phone-wrap {
+    position: relative;
+    display: flex;
+    justify-content: center;
+  }
+
+  .phone-halo {
+    position: absolute;
+    inset: -22px;
+    border-radius: 70px;
+    background: radial-gradient(circle at 50% 50%, rgba(56, 189, 248, 0.22), rgba(37, 99, 235, 0.14) 52%, transparent 74%);
+    filter: blur(22px);
+    pointer-events: none;
+  }
+
+  .phone-frame {
+    position: relative;
+    z-index: 1;
+    width: 336px;
+    border-radius: 52px;
+    padding: 11px;
+    background: linear-gradient(145deg, #475569 0%, #1e293b 35%, #0f172a 70%, #334155 100%);
+    box-shadow:
+      0 26px 64px rgba(0, 0, 0, 0.72),
+      inset 0 1px 1px rgba(255, 255, 255, 0.35);
+  }
+
+  .phone-screen {
+    border-radius: 42px;
+    background: linear-gradient(180deg, #070d1d 0%, #050914 100%);
+    padding: 16px 24px 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 580px;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+  }
+
+  .dynamic-island {
+    width: 92px;
+    height: 24px;
+    border-radius: 100px;
+    background: #000000;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding-right: 10px;
+    margin-bottom: 24px;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+  }
+
+  .island-cam {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #1e3a8a 25%, #090d16 75%);
+  }
+
+  .phone-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 30px;
+    text-align: center;
+  }
+
+  .phone-header h3 {
+    font-size: 1.55rem;
+    font-weight: 800;
+    color: #ffffff;
+    letter-spacing: -0.015em;
+  }
+
+  .phone-rows {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    width: 100%;
+    flex: 1;
+    justify-content: center;
+  }
+
+  .phone-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .row-icon {
+    flex-shrink: 0;
+  }
+
+  .row-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  .row-copy strong {
+    font-size: 1.14rem;
+    font-weight: 700;
+    color: #ffffff;
+    line-height: 1.2;
+  }
+
+  .row-copy span {
+    font-size: 0.94rem;
+    color: #cbd5e1;
+    line-height: 1.32;
+  }
+
+  .home-indicator {
+    width: 118px;
+    height: 4.5px;
+    border-radius: 100px;
+    background: rgba(248, 250, 252, 0.85);
+    margin-top: 28px;
+  }
+
+  /* RIGHT LANES */
+  .right-lanes {
+    display: flex;
+    flex-direction: column;
+    gap: 44px;
+    justify-content: center;
+  }
+
+  .lane-row {
+    display: flex;
+    align-items: center;
+  }
+
+  .bi-arrows {
+    flex: 1;
+    min-width: 168px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0 8px;
+  }
+
+  .bi-label-top {
+    font-size: 0.96rem;
+    color: #e2e8f0;
+    font-weight: 500;
+    margin-bottom: 6px;
+    white-space: nowrap;
+  }
+
+  .bi-svg {
+    width: 100%;
+    height: 38px;
+    display: block;
+  }
+
+  .bi-label-bottom {
+    font-size: 0.95rem;
+    color: #cbd5e1;
+    margin-top: 4px;
+    white-space: nowrap;
+  }
+
+  .zero-secrets-pill {
+    margin: 40px auto 0;
+    text-align: center;
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    letter-spacing: 0.01em;
+  }
+
+  /* RESPONSIVE STACKING FOR TABLET & MOBILE */
+  @media (max-width: 1080px) {
+    .visual-flow {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      max-width: 420px;
+    }
+
+    .node-wallet,
+    .node-chain,
+    .node-exchange {
+      width: 100%;
+    }
+
+    .arrow-bridge {
+      padding: 4px 0;
+    }
+
+    .arrow-label {
+      margin-bottom: 6px;
+    }
+
+    .arrow-label br {
+      display: none;
+    }
+
+    .arrow-svg {
+      width: 72px;
+      transform: rotate(90deg);
+      margin: 18px 0;
+    }
+
+    .right-lanes {
+      width: 100%;
+      gap: 22px;
+    }
+
+    .lane-row {
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .bi-arrows {
+      width: 100%;
+      padding: 12px 0;
+    }
+
+    .bi-svg {
+      width: 84px;
+      transform: rotate(90deg);
+      margin: 18px 0;
+    }
+  }
+
+  .zero-storage-strip {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    max-width: 1120px;
+    margin: 26px auto 0;
+  }
+
+  .zs-card {
+    background: rgba(9, 15, 31, 0.78);
+    border: 1px solid rgba(56, 189, 248, 0.22);
+    border-radius: 16px;
+    padding: 20px 22px;
+    text-align: left;
+  }
+
+  .zs-kicker {
+    display: inline-block;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: #5eead4;
+    margin-bottom: 8px;
+  }
+
+  .zs-card p {
+    margin: 0;
+    font-size: 0.9rem;
+    line-height: 1.58;
+    color: #cbd5e1;
+  }
+
+  .zs-card strong {
+    color: #f8fafc;
+  }
+
+  @media (max-width: 960px) {
+    .zero-storage-strip {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
